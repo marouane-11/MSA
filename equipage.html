@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,userscalable=yes">
+    <title>Equipage</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background-color:black;
+    color:white;
+    cursor: none;
+    overflow-x: hidden;
+}
+#souris1{
+    background-color: aqua;
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    pointer-events: none;
+    position:fixed;
+    z-index: 1000;
+}
+#souris2{
+    border:2px solid aqua;
+    border-radius: 50%;
+    pointer-events:none;
+    width:30px;
+    height: 30px;
+    z-index: 900;
+    transition:transform 0.15s ease-out;
+    position: fixed;
+}
+.hover-cursor{
+    transform:scale(1.5);
+    border-color: aqua;
+}
+header{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding:10px 30px;
+    position:fixed;
+    width:100%;
+    height: 100px;
+    top:0;
+    z-index: 100;
+}
+.wlah{
+    background-image: url('image_vedeo/wlah.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 140px;
+    height:140px;
+}
+.menu a{
+    margin: 0 15px;
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+.menu a:hover, .menu a.accueil{
+    color: aqua;
+}
+.x{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap:5px;
+    z-index: 200;
+    padding: 5px;
+}
+.x div{
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: white;
+    transition:0.3s;
+}
+.x.open div:nth-child(1){
+    transform: translateY(7px) rotate(45deg);
+}
+.x.open div:nth-child(2){
+    opacity:0;
+}
+.x.open div:nth-child(3){
+    transform: translateY(-7px) rotate(-45deg);
+}
+.mn{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    border: 1px solid black;
+    border-radius: 10px;
+    gap: 15px;
+    top:80px;
+    right:20px;
+    width: 180px;
+    z-index: 150;
+    padding: 20px 10px;
+    backdrop-filter: blur(12px);
+    position:fixed;
+}
+.mn.open{
+    display: flex;
+}
+.mn a{
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    color: white;
+    text-transform:uppercase;
+    transition: 0.3s;
+}
+.mn a:hover, .mn a.accueil{
+    color:aqua;
+}
+.acp{
+    background-image: url('image_vedeo/quatrieme_image.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+}
+.acp h1{
+    font-size: 70px;
+    font-weight: 800;
+}
+.acp p{
+    font-size: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+.st{
+    padding: 100px 20px;
+    text-align: center;
+}
+.st h2{
+    font-size: 40px;
+    color: aqua;
+    margin-bottom: 20px;
+}
+.st .intro{
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 14px;
+    color: white;
+    line-height: 1.8;
+}
+.grl{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.ct{
+    width: 280px;
+    padding: 30px 20px;
+    background-color: black;
+    text-align: left;
+    transition: all 0.3s ease;
+    border:1px solid transparent;
+}
+.ct:hover{
+    border-color: aqua;
+    transform: translateY(-8px);
+}
+.ct h3{
+    color:aqua;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+.ct p{
+    font-size: 14px;
+    color: white;
+    line-height: 1.6;
+}
+.ct .ctn{
+    font-size: 13px;
+    color: white;
+    margin-top: 12px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+    padding-top: 0;
+}
+.ct:hover .ctn{
+    max-height: 250px;
+    opacity: 1;
+    padding-top: 10px;
+    color: white;
+}
+.ct img, .ct video{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 14px;
+}
+video{
+    background: black;
+}
+hr.sep{
+    border: none;
+    border-top: 1px solid black;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+@media(max-width:768px){
+    .acp h1{
+        font-size: 40px;
+    }
+    .menu{
+        display:none;
+    }
+    .x{
+        display:flex;
+    }
+    body{
+        cursor: auto;
+    }
+    #souris1,#souris2{
+        display: none;
+    }
+    .ct{
+        width:90%;
+    }
+}
+</style>
+</head>
+<body>
+<div id="souris1"></div>
+<div id="souris2"></div>
+<header>
+    <div class="wlah"></div>
+    <div class="menu" id="onglet">
+        <a href="index.html">Accueil</a>
+        <a href="missions.html">Missions</a>
+        <a href="recherche.html">Recherche</a>
+        <a class="accueil" href="equipage.html">Equipage</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="x" id="xx">
+        <div></div>
+        <div></div>
+        <div></div>
+        </div>
+</header>
+    <div class="mn" id="mn"></div>
+    <div class="acp">
+        <h1>Equipage</h1>
+        <p>Les equipes derriere nos missions spatiales</p>
+    </div>
+    <div class="st">
+    <h2>Toutes les equipes</h2>
+    <div class="grl">
+    <div class="ct">
+    <h3>Kepler-452b</h3>
+    <p>Etude d'une exoplanete semblable a la Terre</p>
+    <p class="ctn"><ul>
+        <li><strong>Sara Benali</strong> Commandante de mission orbitale</li>
+        <li><strong>Youssef El Amrani</strong> Astrophysicien (analyse spectrale)</li>
+        <li><strong>Lina El Idrissi</strong> Planetologue (sols exoplanetaires)</li>
+        <li><strong>Hamza Berrada</strong> Ingenieur logiciel embarque</li>
+        <li><strong>Salma Ziani</strong> Ingenieure IA (donnees spatiales)</li>
+        <li><strong>Omar Tazi</strong> Ingenieur propulsion (moteurs ioniques)</li>
+        <li><strong>Imane El Khatib</strong> Exobiologiste (recherche de vie)</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>55 Cancri e</h3>
+    <p>Etude d'une planete ultra chaude</p>
+    <p class="ctn"><ul>
+        <li><strong>Mehdi Alaoui</strong> Commandant mission extreme</li>
+        <li><strong>Amal Chraibi</strong> Physicienne des materiaux</li>
+        <li><strong>Zakaria Lahlou</strong> Astrophysicien (rayonnement stellaire)</li>
+        <li><strong>Lina Kadiri</strong> Ingenieure systemes thermiques</li>
+        <li><strong>Anas El Fassi</strong> Chimiste atmospherique</li>
+        <li><strong>Wafae Benslimane</strong> Ingenieure telecom spatiales</li>
+        <li><strong>Karim El Mokri</strong> Ingenieur robotique (chaleur extreme)</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>HD 189733b</h3>
+    <p>Analyse d'une planete avec tempetes extremes</p>
+    <p class="ctn"><ul>
+        <li><strong>Sara El Alaoui</strong> Commandante mission scientifique</li>
+         <li><strong>Rachid Ait Brahim</strong> Physicien atmospherique</li>
+        <li><strong>Nadia Fassi</strong> Specialiste spectroscopie</li>
+        <li><strong>Youssef Berrada</strong> Ingenieur data spatial</li>
+        <li><strong>Hind Raji</strong> Ingenieure IA (modelisation climat)</li>
+        <li><strong>Bilal Oukacha</strong> Ingenieur capteurs (atmosphere)</li>
+        <li><strong>Kawtar Saadi</strong> Scientifique environnement extreme</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>AtlasSat</h3>
+    <p>Conception de satellites avances</p>
+    <p class="ctn"><ul>
+        <li><strong>Youssef El Amrani</strong> Chef de projet spatial</li>
+        <li><strong>Sara Benali</strong> Ingenieure systemes satellitaires</li>
+        <li><strong>Hamza Berrada</strong> Developpeur logiciel embarque</li>
+        <li><strong>Lina El Idrissi</strong> Analyste donnees satellites</li>
+        <li><strong>Omar Tazi</strong> Ingenieur propulsion electrique</li>
+        <li><strong>Salma Ziani</strong> Ingenieure telecommunications</li>
+        <li><strong>Anas El Fassi</strong> Analyste performance orbitale</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Climate Watch</h3>
+    <p>Surveillance climatique globale</p>
+    <p class="ctn"><ul>
+         <li><strong>Imane El Khatib</strong> Climatologue satellite</li>
+        <li><strong>Mehdi Alaoui</strong> Data scientist climat</li>
+        <li><strong>Lina Kadiri</strong> Ingenieure IA environnementale</li>
+        <li><strong>Rachid Ait Brahim</strong> Scientifique climat desertique</li>
+        <li><strong>Nadia Fassi</strong> Analyste CO2</li>
+        <li><strong>Bilal Oukacha</strong> Ingenieur capteurs meteo</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Ocean Guard</h3>
+    <p>Surveillance des océans</p>
+    <p class="ctn"><ul>
+        <li><strong>Karim El Mokri</strong> Océanographe satellite</li>
+        <li><strong>Hind Raji</strong> Analyste pollution marine</li>
+        <li><strong>Nabil Chafik</strong> Ingénieur radar océanique</li>
+        <li><strong>Kawtar Saadi</strong> Analyste de données maritimes</li>
+        <li><strong>Zakaria Lahlou</strong> Ingénieur instrumentation</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Mission lunaire</h3>
+    <p>Exploration lunaire</p>
+    <p class="ctn"><ul>
+        <li><strong>Mehdi Benyoussef</strong> Commandant lunaire</li>
+        <li><strong>Amal Chraibi</strong> Pilote module lunaire</li> 
+        <li><strong>Zakaria Idrissi</strong> Planétologue lunaire</li> 
+        <li><strong>Wafae Benslimane</strong> Ingénieure systèmes spatiaux</li> 
+        <li><strong>Yassine El Haddad</strong> Ingénieur robotique lunaire</li> 
+        <li><strong>Salma Ait Taleb</strong> Scientifique regolithe</li> 
+    </ul></p> 
+    </div> 
+    <div class="ct"> 
+    <h3>Mission sur Mars</h3> 
+    <p>Exploration martienne</p> 
+    <p class="ctn"><ul> 
+        <li><strong>Sara El Alaoui</strong> Commandante mission Mars</li> 
+        <li><strong>Hamza El Fassi</strong> Pilote interplanétaire</li> 
+        <li><strong>Salma Bennani</strong> Scientifique géologie martienne</li> 
+        <li><strong>Omar El Mansouri</strong> Ingénieur rover</li>
+        <li><strong>Lina Rachidi</strong> Ingénieure IA autonome</li>
+        <li><strong>Younes Tazi</strong> Chimiste atmosphérique</li>
+    </ul></p>
+    </div>
+        <div class="ct">
+    <h3>IA spatiale</h3>
+    <p>Intelligence artificielle spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Sara Idrissi</strong> Responsable IA spatiale</li>
+        <li><strong>Youssef Bekkali</strong> Développeur deep learning</li>
+        <li><strong>Amal Benkirane</strong> Data scientist spatiale</li>
+        <li><strong>Karim Lahcen</strong> Ingénieur systèmes IA</li>
+        <li><strong>Salma Bennis</strong> Analyste big data</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Propulsion Lab</h3>
+    <p>Moteurs avances</p>
+    <p class="ctn"><ul>
+        <li><strong>Omar Tazi Jr</strong> Ingenieur propulsion ionique</li>
+        <li><strong>Salma Radi</strong> Chercheuse carburants spatiaux</li>
+        <li><strong>Nadir El Fassi</strong> Physicien propulsion plasma</li>
+        <li><strong>Imane Kadiri</strong> Simulation moteurs</li>
+        <li><strong>Bilal Mansouri</strong> Technicien tests</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Satellite Net</h3>
+    <p>Reseaux satellites</p>
+    <p class="ctn"><ul>
+        <li><strong>Nabil Chafik Jr</strong> Ingenieur telecom orbital</li>
+        <li><strong>Salma Zohra</strong> Developpeuse reseau spatial</li>
+        <li><strong>Anas Berrada</strong> Analyste signal</li>
+        <li><strong>Hind Saidi</strong> Technicienne reseau</li>
+        <li><strong>Karim Tazi</strong> Support communication</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Orbit Control</h3>
+    <p>Gestion des orbites</p>
+    <p class="ctn"><ul>
+        <li><strong>Youssef Amrani Jr</strong> Navigateur orbital</li>
+        <li><strong>Lina Idrissi Jr</strong> Analyste trajectoire</li>
+        <li><strong>Hamza Kabbaj</strong> Simulation orbitale</li>
+        <li><strong>Sara Kadiri</strong> Ingenieure systemes</li>
+        <li><strong>Anas Chafik</strong> Data orbital</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Solar Energy</h3>
+    <p>Energie spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Kawtar Saadi Jr</strong> Ingenieure panneaux solaires</li>
+        <li><strong>Omar Bennis</strong> Technicien energie</li>
+        <li><strong>Salma Bennis Jr</strong> Analyste rendement</li>
+        <li><strong>Mehdi Fassi</strong> Chercheur energie spatiale</li>
+        <li><strong>Lina Ziani</strong> Simulation energetique</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Robotics Team</h3>
+    <p>Robots spatiaux autonomes</p>
+    <p class="ctn"><ul>
+        <li><strong>Yassine Belkadi</strong> Ingenieur robotique autonome</li>
+        <li><strong>Lina Boulahya</strong> Developpeuse controle robot</li>
+        <li><strong>Karim Ouhammou</strong> Technicien mecatronique</li>
+        <li><strong>Salma El Gharbi</strong> Ingenieure IA embarquee</li>
+        <li><strong>Reda Ait Lahcen</strong> Ingenieur capteurs robotiques</li>
+        <li><strong>Imane Zouhair</strong> Chercheuse interaction robot-environnement</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Thermal Control</h3>
+    <p>Gestion thermique spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Nadia El Mansouri</strong> Ingenieure thermique spatiale</li>
+        <li><strong>Hicham Bennis</strong> Physicien transfert thermique</li>
+        <li><strong>Sara El Ouafi</strong> Simulation thermique</li>
+        <li><strong>Ayoub Lahlali</strong> Technicien isolation spatiale</li>
+        <li><strong>Meryem Tazi</strong> Analyste temperatures extremes</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Space Biology</h3>
+    <p>Vie dans l'espace</p>
+    <p class="ctn"><ul>
+        <li><strong>Salma Bennouna</strong> Biologiste spatiale</li>
+        <li><strong>Younes El Khatib</strong> Microbiologiste orbital</li>
+        <li><strong>Kawtar Idrissi</strong> Specialiste plantes en microgravite</li>
+        <li><strong>Reda Chraibi</strong> Analyste experiences biologiques</li>
+        <li><strong>Lina Amrani</strong> Chercheuse adaptation humaine</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Space Medicine</h3>
+    <p>Sante des astronautes</p>
+    <p class="ctn"><ul>
+        <li><strong>Dr. Amal Fassi</strong> Medecin spatial</li>
+        <li><strong>Dr. Hamza Idrissi</strong> Chirurgien mission longue duree</li>
+        <li><strong>Salma Zahra</strong> Neurobiologiste</li>
+        <li><strong>Nabil Aouini</strong> Pharmacologue spatial</li>
+        <li><strong>Imane Bennis</strong> Analyste donnees medicales</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Deep Space Signal</h3>
+    <p>Communication espace profond</p>
+    <p class="ctn"><ul>
+        <li><strong>Zakaria Benali</strong> Ingenieur radiofrequences</li>
+        <li><strong>Sara Lahlou</strong> Developpeuse signal numerique</li>
+        <li><strong>Youssef Ouarzazi</strong> Physicien ondes</li>
+        <li><strong>Lina El Fassi</strong> Analyste bruit spatial</li>
+        <li><strong>Karim Chraibi</strong> Technicien antennes</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Astrophysics Lab</h3>
+    <p>Etude de l'univers</p>
+    <p class="ctn"><ul>
+    <li><strong>Dr. Rachid Benmoussa</strong> Astrophysicien</li>
+        <li><strong>Salma El Amrani</strong> Chercheuse galaxies</li>
+        <li><strong>Anas Tazi</strong> Analyste donnees cosmologiques</li>
+        <li><strong>Lina Oukacha</strong> Simulation univers</li>
+        <li><strong>Mehdi Chafik</strong> Observateur spatial</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Earth Mapping</h3>
+    <p>Cartographie terrestre</p>
+    <p class="ctn"><ul>
+        <li><strong>Kawtar El Idrissi</strong> Cartographe satellite</li>
+        <li><strong>Yassine Bennis</strong> Analyste imagerie</li>
+        <li><strong>Salma Kadiri</strong> Traitement images</li>
+        <li><strong>Hicham Ouhammou</strong> Technicien GIS</li>
+        <li><strong>Meryem El Fassi</strong> Data geospatiale</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Disaster Watch</h3>
+    <p>Detection catastrophes naturelles</p>
+    <p class="ctn"><ul>
+        <li><strong>Reda El Mansouri</strong> Analyste catastrophes</li>
+        <li><strong>Lina Zahra</strong> IA detection incendies</li>
+        <li><strong>Youssef Chraibi</strong> Data scientist risques</li>
+        <li><strong>Salma Ouarzazi</strong> Specialiste climat extreme</li>
+        <li><strong>Karim Boulahya</strong> Capteurs d'urgence</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Space Agriculture</h3>
+    <p>Agriculture spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Kawtar Bennani</strong> Ingenieure agriculture spatiale</li>
+        <li><strong>Younes Lahlou</strong> Biologiste plantes</li>
+        <li><strong>Salma Bekkali</strong> Analyse donnees agricoles</li>
+        <li><strong>Reda Idrissi</strong> Technicien culture controlee</li>
+        <li><strong>Imane El Amrani</strong> Chercheuse sols extraterrestres</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Navigation Team</h3>
+    <p>Navigation spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Yassine El Fassi</strong> Navigateur spatial</li>
+        <li><strong>Lina Bennis</strong> Analyste trajectoires</li>
+        <li><strong>Hamza Ouarzazi</strong> Simulation navigation</li>
+        <li><strong>Salma Tazi</strong> Ingenieure systemes guidage</li>
+        <li><strong>Nabil Idrissi</strong> Communication navigation</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Mars Base</h3>
+    <p>Preparation de la base martienne</p>
+    <p class="ctn"><ul>
+        <li><strong>Mehdi Ouarzazi</strong> Commandant base Mars</li>
+        <li><strong>Lina El Mansouri</strong> Geologie martienne</li>
+        <li><strong>Karim Idrissi</strong> Ingenieur structures Mars</li>
+        <li><strong>Sara Bennis</strong> IA habitat autonome</li>
+        <li><strong>Reda El Fassi</strong> Systemes thermiques Mars</li>
+        <li><strong>Imane Chraibi</strong> Chimie sols martiens</li>
+    </ul></p>
+    </div>
+    <div class="ct">
+    <h3>Space Security</h3>
+    <p>Cybersecurite spatiale</p>
+    <p class="ctn"><ul>
+        <li><strong>Nabil El Idrissi</strong> Expert cybersecurite satellite</li>
+        <li><strong>Sara El Mansouri</strong> Securite systemes embarques</li>
+        <li><strong>Anas Oukacha</strong> Analyste menaces spatiales</li>
+        <li><strong>Lina Chafik</strong> Protection communications</li>
+        <li><strong>Reda Bennis</strong> Developpeur securite</li>
+    </ul></p>
+    </div>
+</div>
+</div>
+<script>
+    const dot=document.getElementById("souris1");
+    const outline=document.getElementById("souris2");
+    let mouseX=0, mouseY=0;
+    let dotX=0, dotY=0;
+    let outlineX=0, outlineY=0;
+    window.addEventListener("mousemove",(e) =>{
+        mouseX=e.clientX;
+        mouseY=e.clientY;
+    });
+    function animate(){
+        dotX +=(mouseX-dotX)*0.2;
+        dotY +=(mouseY-dotY)*0.2;
+        outlineX +=(mouseX-outlineX)*0.15;
+        outlineY +=(mouseY-outlineY)*0.15;
+        dot.style.left=dotX+"px";
+        dot.style.top=dotY+"px";
+        outline.style.left=(outlineX-15)+"px";
+        outline.style.top=(outlineY-15)+"px";
+        requestAnimationFrame(animate);
+    } 
+          animate();
+    const interactiveElements=document.querySelectorAll('a, .ct');
+    interactiveElements.forEach(el =>{
+        el.addEventListener('mouseenter',() =>outline.classList.add('hover-cursor'));
+        el.addEventListener('mouseleave',() =>outline.classList.remove('hover-cursor'));
+    });
+    const onglet= document.getElementById('onglet');
+    const mn=document.getElementById('mn');
+    onglet.querySelectorAll('a').forEach(a =>{
+        mn.appendChild(a.cloneNode(true));
+    });
+    const hamburger= document.getElementById('xx');
+    hamburger.addEventListener('click',()=>{
+        hamburger.classList.toggle('open');
+        mn.classList.toggle('open');
+    });
+    mn.querySelectorAll('a').forEach(a =>{
+        a.addEventListener('click',()=>{
+            hamburger.classList.remove('open');
+            mn.classList.remove('open');
+        });
+    });
+</script>  
+
+
+</body>

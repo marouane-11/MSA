@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,userscalable=yes">
+    <title></title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background-color:black;
+    color:white;
+    cursor: none;
+    overflow-x: hidden;
+}
+#souris1{
+    background-color: aqua;
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    pointer-events: none;
+    position:fixed;
+    z-index: 1000;
+}
+#souris2{
+    border:2px solid aqua;
+    border-radius: 50%;
+    pointer-events:none;
+    width:30px;
+    height: 30px;
+    z-index: 900;
+    transition:transform 0.15s ease-out;
+    position: fixed;
+}
+.hover-cursor{
+    transform:scale(1.5);
+    border-color: aqua;
+}
+header{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding:10px 30px;
+    position:fixed;
+    width:100%;
+    height: 100px;
+    top:0;
+    z-index: 100;
+}
+.wlah{
+    background-image: url('image_vedeo/wlah.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 140px;
+    height:140px;
+}
+.menu a{
+    margin: 0 15px;
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+.menu a:hover, .menu a.accueil{
+    color: aqua;
+}
+.x{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap:5px;
+    z-index: 200;
+    padding: 5px;
+}
+.x div{
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: white;
+    transition:0.3s;
+}
+.x.open div:nth-child(1){
+    transform: translateY(7px) rotate(45deg);
+}
+.x.open div:nth-child(2){
+    opacity:0;
+}
+.x.open div:nth-child(3){
+    transform: translateY(-7px) rotate(-45deg);
+}
+.mn{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    border: 1px solid black;
+    border-radius: 10px;
+    gap: 15px;
+    top:80px;
+    right:20px;
+    width: 180px;
+    z-index: 150;
+    padding: 20px 10px;
+    backdrop-filter: blur(12px);
+    position:fixed;
+}
+.mn.open{
+    display: flex;
+}
+.mn a{
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    color: white;
+    text-transform:uppercase;
+    transition: 0.3s;
+}
+.mn a:hover, .mn a.accueil{
+    color:aqua;
+}
+.acp{
+    background-image: url('image_vedeo/cimquieme-image.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+}
+.acp h1{
+    font-size: 70px;
+    font-weight: 800;
+}
+.acp p{
+    font-size: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+.st{
+    padding: 100px 20px;
+    text-align: center;
+}
+.st h2{
+    font-size: 40px;
+    color: aqua;
+    margin-bottom: 20px;
+}
+.st .intro{
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 14px;
+    color: white;
+    line-height: 1.8;
+}
+.grl{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.ct{
+    width: 280px;
+    padding: 30px 20px;
+    background-color: black;
+    text-align: left;
+    transition: all 0.3s ease;
+    border:1px solid transparent;
+}
+.ct:hover{
+    border-color: aqua;
+    transform: translateY(-8px);
+}
+.ct h3{
+    color:aqua;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+.ct p{
+    font-size: 14px;
+    color: white;
+    line-height: 1.6;
+}
+.ct .ctn{
+    font-size: 13px;
+    color: white;
+    margin-top: 12px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+    padding-top: 0;
+}
+.ct:hover .ctn{
+    max-height: 250px;
+    opacity: 1;
+    padding-top: 10px;
+    color: white;
+}
+.ct img, .ct video{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 14px;
+}
+
+hr.sep{
+    border: none;
+    border-top: 1px solid black;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+@media(max-width:768px){
+    .acp h1{
+        font-size: 40px;
+    }
+    .menu{
+        display:none;
+    }
+    .x{
+        display:flex;
+    }
+    body{
+        cursor: auto;
+    }
+    #souris1,#souris2{
+        display: none;
+    }
+    .ct{
+        width:90%;
+    }
+}
+</style>
+</head>
+<body>
+<div id="souris1"></div>
+<div id="souris2"></div>
+
+<header>
+    <div class="wlah"></div>
+    <div class="menu" id="onglet">
+        <a href="index.html">Accueil</a>
+        <a href="missions.html">Missions</a>
+        <a class="accueil" href="recherche.html">Recherche</a>
+        <a href="equipage.html">Equipage</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="x" id="xx">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</header>
+
+<div class="mn" id="mn"></div>
+
+<div class="acp">
+    <h1>Recherche</h1>
+    <p>Innovation scientifique et technologies avancees</p>
+</div>
+
+<div class="st">
+    <h2>Technologies Satellites</h2>
+    <p class="intro">
+        L'Agence Spatiale Marocaine developpe des technologies satellitaires innovantes pour soutenir la recherche scientifique et les infrastructures nationales. Nos activites incluent la conception de nouveaux systemes de propulsion, de mini-satellites (CubeSats) et de solutions de communication avancees. Ces technologies permettent une meilleure observation de la Terre, une transmission efficace des donnees et le developpement de futures missions spatiales.
+    </p>
+    <div class="grl">
+        <div class="ct">
+            <img src="image_vedeo/tsawr1.jpg" alt="Satellite 1">
+           <h3>Propulsion ionique</h3>
+            <p>Developpement de moteurs a ions pour satellites</p>
+            <p class="ctn">Nos ingenieurs travaillent 
+                sur des systemes de propulsion electrique
+                 pour reduire la masse embarquee et augmenter
+                  la duree de vie des satellites en orbite.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/tsawr2.jpg" alt="Satellite 2">
+            <h3>CubeSats</h3>
+            <p>Conception de mini-satellites modulaires</p>
+            <p class="ctn">Les CubeSats permettent des missions
+                 a faible cout avec des cycles de developpement
+                  courts, adaptes aux besoins d'observation et de test.</p>
+        </div>
+        <div class="ct">
+          <img src="image_vedeo/astr3.jpg" alt="Satellite 3">
+            <h3>Systemes embarques</h3>
+            <p>Electronique et logiciel de bord</p>
+            <p class="ctn">Conception de cartes electroniques resistantes 
+                aux radiations spatiales et de logiciels temps reel
+                 pour le controle autonome des satellites.</p>
+        </div>
+            <div class="ct">
+            <img src="image_vedeo/tsawr4.jpg" alt="Satellite 4">
+            <h3>Communications avancees</h3>
+            <p>Liaisons satellites haute debit</p>
+            <p class="ctn">Developpement de protocoles de communication 
+                en bande Ka et laser pour des debits de plusieurs 
+                gigabits par seconde depuis l'orbite.</p>
+        </div>
+            <div class="ct">
+            <img src="image_vedeo/tsawr5.jpg" alt="Satellite 5">
+            <h3>Controle d'attitude</h3>
+            <p>Stabilisation et pointage orbital</p>
+            <p class="ctn">Systemes de gyroscopes et roues de 
+                reaction pour maintenir l'orientation precise 
+                des instruments d'observation en orbite.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/tsawr6.jpg" alt="Satellite 6">
+            <h3>Panneaux solaires</h3>
+            <p>Energie spatiale haute efficacite</p>
+            <p class="ctn">Cellules photovoltaiques tri-jonction
+                 offrant un rendement superieur a 30% dans les
+                  conditions de rayonnement orbital.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/vedeo1.mp4" controls></video>
+            <h3>Test en chambre vide</h3>
+            <p>Simulation des conditions du vide spatial</p>
+            <p class="ctn">Nos installations reproduisent les extremes
+                 thermiques et le vide de l'espace pour valider
+                  chaque composant avant le lancement.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/vedeo2.mp4" controls></video>
+            <h3>Integration satellite</h3>
+            <p>Assemblage en salle blanche</p>
+            <p class="ctn">L'integration se realise dans des
+                 salles ISO 7 pour eviter toute contamination
+                  particulaire des instruments optiques et electroniques.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/vedeo3.mp4" controls></video>
+            <h3>Lancement et deploiement</h3>
+            <p>Mise en orbite operationnelle</p>
+            <p class="ctn">Suivi en temps reel du deploiement des 
+                panneaux solaires et de l'etablissement des premieres
+                 communications apres separation du lanceur.</p>
+        </div>
+    </div>
+</div>
+
+<hr class="sep">
+
+<div class="st">
+    <h2>Astrophysique</h2>
+    <p class="intro">
+        L'Agence Spatiale Marocaine mene des recherches avancees 
+        en astrophysique afin de mieux comprendre l'univers.
+         Nos travaux portent sur l'observation des etoiles,
+          des galaxies et des phenomenes extremes tels que
+           les trous noirs. Grace a des instruments modernes, 
+           nous analysons les signaux de l'espace profond et
+            explorons les exoplanetes.
+    </p>
+    <div class="grl">
+        <div class="ct">
+            <img src="image_vedeo/astr1.jpg" alt="Astrophysique 1">
+            <h3>Observation stellaire</h3>
+            <p>Etude du cycle de vie des etoiles</p>
+            <p class="ctn">Analyse spectroscopique des etoiles
+                 pour comprendre leur composition chimique, 
+                 leur temperature et leur evolution depuis 
+                 la formation jusqu'a l'effondrement gravitationnel.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/astr2.jpg" alt="Astrophysique 2">
+            <h3>Trous noirs</h3>
+            <p>Phenomenes de gravite extreme</p>
+            <p class="ctn">Etude des disques d'accretion et des
+                 jets relativistes autour des trous noirs supermassifs
+                  par l'analyse des emissions X et radio.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/astr3.jpg" alt="Astrophysique 3">
+            <h3>Exoplanetes</h3>
+            <p>Recherche de mondes lointains</p>
+            <p class="ctn">Detection et caracterisation d'exoplanetes
+                 par methode de transit photometrique et velocimetrie
+                  radiale a partir de nos telescopes orbitaux.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/astr4.jpg" alt="Astrophysique 4">
+            <h3>Ondes gravitationnelles</h3>
+            <p>Ecoute des vibrations de l'espace-temps</p>
+            <p class="ctn">Collaboration avec des reseaux
+                 d'interferometres mondiaux pour detecter et
+                  analyser les ondes gravitationnelles issues 
+                  de fusions d'etoiles a neutrons.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/astr5.jpg" alt="Astrophysique 5">
+            <h3>Galaxies lointaines</h3>
+            <p>Cosmologie observationnelle</p>
+            <p class="ctn">Cartographie des structures a 
+                grande echelle de l'univers pour contraindre
+                 les modeles de matiere noire et d'energie sombre.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/astr6.jpg" alt="Astrophysique 6">
+            <h3>Rayonnement cosmique</h3>
+            <p>Particules de haute energie</p>
+            <p class="ctn">Detection et analyse des rayons
+                 cosmiques ultra-energetiques pour identifier
+                  leurs sources et comprendre les mecanismes
+                  d'acceleration dans l'univers.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/astr11.mp4" controls></video>
+            <h3>Simulation cosmologique</h3>
+            <p>Modelisation numerique de l'univers</p>
+            <p class="ctn">Simulations N-corps sur supercalculateurs
+                 pour reproduire la formation des filaments cosmiques
+                  et des amas de galaxies.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/astr22.mp4" controls></video>
+            <h3>Spectroscopie spatiale</h3>
+            <p>Analyse de la lumiere des astres</p>
+            <p class="ctn">Nos spectrographes embarques decomposent 
+                la lumiere des objets celestes pour en extraire la
+                 composition chimique et la vitesse radiale.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/astr33.mp4" controls></video>
+            <h3>Observation infrarouge</h3>
+            <p>Voir a travers les nuages de poussiere</p>
+            <p class="ctn">Les telescopes infrarouges permettent
+                 de penetrer les nebuleuses opaques et d'observer 
+                 la formation des etoiles et des systemes planetaires.</p>
+        </div>
+    </div>
+</div>
+
+<hr class="sep">
+
+<div class="st">
+    <h2>Climat &amp; Environnement</h2>
+    <p class="intro">
+        L'Agence Spatiale Marocaine joue un role essentiel
+         dans le suivi des changements environnementaux. 
+         Grace aux donnees satellitaires, nous surveillons
+          le climat, les secheresses et la desertification
+           au Maroc. Nos modeles predictifs ameliorent 
+           la gestion de l'eau, l'agriculture et la
+            planification environnementale.
+    </p>
+    <div class="grl">
+        <div class="ct">
+            <img src="image_vedeo/climat1.jpg" alt="Climat 1">
+            <h3>Desertification</h3>
+            <p>Surveillance de l'avancee du desert</p>
+            <p class="ctn">Cartographie annuelle de l'evolution
+                 du couvert vegetal au Sahara et dans les zones
+                  semi-arides marocaines par imagerie multispectrale.</p>
+        </div>
+        <div class="ct">
+                <img src="image_vedeo/climat2.jpg" alt="Climat 2">
+            <h3>Ressources hydriques</h3>
+            <p>Gestion de l'eau par satellite</p>
+            <p class="ctn">Mesure du niveau des nappes phreatiques,
+                 des reservoirs et de l'humidite des sols pour 
+                 optimiser la distribution de l'eau agricole.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/climat3.jpg" alt="Climat 3">
+            <h3>Temperature oceanique</h3>
+            <p>Suivi du rechauffement des oceans</p>
+            <p class="ctn">Mesures radiometriques de la 
+                temperature de surface de la mer le long
+                 des cotes atlantiques marocaines pour anticiper 
+                 les evenements climatiques extremes.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/climat4.jpg" alt="Climat 4">
+                <h3>Couverture forestiere</h3>
+            <p>Protection des forets marocaines</p>
+            <p class="ctn">Detection precoce des incendies
+                 et suivi de la deforestation par analyse 
+                 d'images satellite en infrarouge thermique
+                  avec une resolution de 30 metres.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/climat5.jpg" alt="Climat 5">
+             <h3>Qualite de l'air</h3>
+            <p>Surveillance des polluants atmospheriques</p>
+            <p class="ctn">Mesure des concentrations de NO2, 
+                SO2 et particules fines au-dessus des grandes
+                 villes marocaines pour soutenir les politiques
+                  de sante publique.</p>
+        </div>
+        <div class="ct">
+            <img src="image_vedeo/climat6.jpg" alt="Climat 6">
+            <h3>Bilan carbone</h3>
+            <p>Mesure des emissions de CO2</p>
+            <p class="ctn">Spectrometres embarques mesurant
+                 les flux de CO2 et de methane au niveau regional
+                  pour contribuer aux engagements climatiques
+                   internationaux du Maroc.</p>
+            </div>
+        <div class="ct">
+            <video src="image_vedeo/climat11.mp4" controls></video>
+            <h3>Crues et inondations</h3>
+            <p>Detection rapide des risques hydrologiques</p>
+            <p class="ctn">Systemes d'alerte precoce bases sur
+                 l'imagerie radar qui detectent les crues 
+                 soudaines dans les oueds en moins de six heures.</p>
+        </div>
+        <div class="ct">
+            <video src="image_vedeo/climat22.mp4" controls></video>
+            <h3>Modeles predictifs</h3>
+            <p>IA et prevision climatique</p>
+            <p class="ctn">Algorithmes de machine learning entraines sur dix ans de donnees satellites pour predire les episodes de secheresse et de canicule avec 30 jours d'avance.</p>
+         </div>
+        <div class="ct">
+            <video src="image_vedeo/climat33.mp4" controls></video>
+            <h3>Agriculture de precision</h3>
+            <p>Soutien aux agriculteurs marocains</p>
+            <p class="ctn">Indices de vegetation NDVI et cartes
+                 d'humidite transmis directement aux cooperatives
+                  agricoles pour optimiser l'irrigation et la recolte.</p>
+    </div>
+    
+</div>
+
+</div>
+
+<script>
+    const dot=document.getElementById("souris1");
+    const outline=document.getElementById("souris2");
+    let mouseX=0, mouseY=0;
+    let dotX=0, dotY=0;
+    let outlineX=0, outlineY=0;
+    window.addEventListener("mousemove",(e) =>{
+        mouseX=e.clientX;
+        mouseY=e.clientY;
+    });
+    function animate(){
+        dotX +=(mouseX-dotX)*0.2;
+        dotY +=(mouseY-dotY)*0.2;
+        outlineX +=(mouseX-outlineX)*0.15;
+        outlineY +=(mouseY-outlineY)*0.15;
+        dot.style.left=dotX+"px";
+        dot.style.top=dotY+"px";
+        outline.style.left=(outlineX-15)+"px";
+        outline.style.top=(outlineY-15)+"px";
+        requestAnimationFrame(animate);
+    }
+    animate();
+    const interactiveElements=document.querySelectorAll('a, .ct');
+    interactiveElements.forEach(el =>{
+        el.addEventListener('mouseenter',() =>outline.classList.add('hover-cursor'));
+        el.addEventListener('mouseleave',() =>outline.classList.remove('hover-cursor'));
+    });
+    const onglet=document.getElementById('onglet');
+    const mn=document.getElementById('mn');
+    onglet.querySelectorAll('a').forEach(a =>{
+        mn.appendChild(a.cloneNode(true));
+    });
+    const hamburger=document.getElementById('xx');
+    hamburger.addEventListener('click',()=>{
+        hamburger.classList.toggle('open');
+        mn.classList.toggle('open');
+    });
+    mn.querySelectorAll('a').forEach(a =>{
+        a.addEventListener('click',()=>{
+            hamburger.classList.remove('open');
+            mn.classList.remove('open');
+        });
+    });
+</script>
+</body>
+</html>

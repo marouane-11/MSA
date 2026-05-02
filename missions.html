@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,userscalable=yes">
+    <title>Missions</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background-color:black;
+    color:white;
+    cursor: none;
+    overflow-x: hidden;
+}
+#souris1{
+    background-color: aqua;
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    pointer-events: none;
+    position:fixed;
+    z-index: 1000;
+}
+#souris2{
+    border:2px solid aqua;
+    border-radius: 50%;
+    pointer-events:none;
+    width:30px;
+    height: 30px;
+    z-index: 900;
+    transition:transform 0.15s ease-out;
+    position: fixed;
+}
+.hover-cursor{
+    transform:scale(1.5);
+    border-color: aqua;
+}
+header{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding:10px 30px;
+    position:fixed;
+    width:100%;
+    height: 100px;
+    top:0;
+    z-index: 100;
+}
+.wlah{
+    background-image: url('image_vedeo/wlah.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 140px;
+    height:140px;
+}
+.menu a{
+    margin: 0 15px;
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+.menu a:hover, .menu a.accueil{
+    color: aqua;
+}
+.x{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap:5px;
+    z-index: 200;
+    padding: 5px;
+}
+.x div{
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: white;
+    transition:0.3s
+}
+.x.open div:nth-child(1){
+    transform: translate(7px)rotate(45deg);
+}
+.x.open div:nth-child(2){
+    opacity:0;
+}
+.x.open div:nth-child(3){
+    transform: translate(-7px)rotate(-45deg);
+}
+.mn{
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  background-color: black;  
+  border: 1px solid black;
+  border-radius: 10px;
+  gap: 15px;
+  top:80px;
+  right:20px;
+  width: 180px;
+  z-index: 150;
+  padding: 20px 10px;
+  backdrop-filter: blur(12px);
+  position:fixed;
+}
+.mn.open{
+    display: flex;
+}
+.mn a{
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    color: white;
+    text-transform:uppercase;
+    transition: 0.3s;
+}
+.mn a:hover, .mn a.accueil{
+    color:aqua;
+}
+.acp{
+    background-image: url('image_vedeo/troisieme_image.png');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+     background-size: cover;
+}
+.acp h1{
+    font-size: 70px;
+    font-weight: 800;
+}
+.acp p{
+    font-size: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+.st{
+  padding: 100px 20px;
+  text-align: center;
+}
+.st h2{
+  font-size: 40px;
+  color: aqua;
+  margin-bottom: 50px;
+}
+.grl{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}    
+.ct{
+  width: 280px;
+  padding: 30px 20px;
+  background-color: black;
+  text-align: left;
+  transition: all 0.3s ease;
+  border:1px solid transparent;
+}
+.ct:hover{
+  border-color: aqua;
+  transform: translateY(-8px);
+}
+.ct h3{
+  color:aqua;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.ct p{
+  font-size: 14px;
+  color: white;
+  line-height: 1.6;
+}
+.ct .ctn{
+  font-size: 13px;
+  color: white;
+  margin-top: 12px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+  opacity: 0;
+  padding-top: 0;
+}
+.ct:hover .ctn{
+  max-height: 200px;
+  opacity: 1;
+  padding-top: 10px;
+  color: white;
+}
+@media(max-width:768px){
+  .acp h1{
+  font-size: 40px;
+}
+  .menu{
+    display:none;
+  }
+  .x{
+    display:flex;
+  }
+  body{
+    cursor: auto;
+  }
+  #souris1,#souris2{
+    display: none;
+  }
+  .ct{
+    width:90%
+  }
+}
+</style>
+</head>
+<body>
+    <div id="souris1"></div>
+    <div id="souris2"></div>
+    <header>
+        <div class="wlah"></div>
+        <div class="menu" id="onglet">
+        <a href="index.html">Accueil</a>
+        <a class="accueil" href="missions.html">Missions</a>
+        <a href="recherche.html">Recherche</a>
+        <a href="equipage.html">Equipage</a>
+        <a href="contact.html">Contact</a>
+        </div>
+    <div class="x" id="xx">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    </header>
+        <div class="mn" id="mn"> </div>
+        <div class="acp">
+          <h1>Missions & Satellites</h1>
+          <p>Exploration, science et innovation au service du futur</p>
+        </div>
+        <div class="st">
+          <h2>Missions</h2>
+          <div class="grl">
+            <div class="ct">
+              <h3>Atlas1</h3>
+              <p>Test des systemes de propulsion et navigation</p>
+              <p class="ctn">Premiere mission de lancement experimental
+                 de l'agence. Elle a permis de tester les moteurs en 
+                 conditions reelles et de recueillir des donnees
+                  telemetriques critiques pour les missions futures</p>
+          </div>
+          <div class="ct">
+            <h3>Observation de Sahara</h3>
+            <p>Surveillance du desert marocain pour etudier 
+              les changements climatiques.</p>
+            <p class="ctn">Capteurs multispectraux haute 
+              resolution pour cartographier les evolutions
+               du desert : desertification, variations de
+                temperature et mouvements de dunes</p>  
+            </div>
+            <div class="ct">
+              <h3>Mission Ocean Guard</h3>
+              <p>Protection de l'environnement marin
+                 et detection de la pollution</p>
+              <p class="ctn">Surveillance en temps reel
+                 des 3 500 km de cotes marocaines.
+                  Detection des nappes de pollution,
+                   deversements d'hydrocarbures et
+                    peche illegale</p>
+            </div>
+            <div class="ct">
+              <h3>Reseau de communication Altras</h3>
+              <p>Amelioration de communication dans les zones isolees</p>
+              <p class="ctn">Surveillance en temps reel des 3 
+                Constellation de petits satellites en orbite
+                 basse pour fournir une couverture internet 
+                 et telephonique aux regions rurales et
+                  montagneuses</p>
+            </div>
+                <div class="ct">
+                <h3>Experience Lunaire</h3>
+              <p>Collecte de donnees scientifiques sur la Lune.</p>
+                <p class="ctn">Sismometres, spectometres et capteurs 
+                  thermiques en orbite lunaire pour analyser
+                   la composition du sol et l'activite sismique.</p>
+              </div>
+              <div class="ct">
+              <h3>Cartographie Energie Solaire</h3>
+                <p>Analyse du potentiel solaire au Maroc.</p>
+                <p class="ctn">Satellites equipes de radiometres 
+                  cartographiant l'irradiance solaire sur 
+                  tout le territoire avec une precision
+                   de 100 metres.</p>
+              </div>
+                <div class="ct">
+              <h3>Laboratoire IA Spatial</h3>
+              <p>Analyse rapide des donnees spatiales par intelligence artificielle.</p>
+              <p class="ctn">Processeurs neuromorphiques et deep
+                 learning directement a bord. 
+                 Traitement des images en temps reel,
+                  reduisant la bande passante de 90 %.</p>
+            </div>
+          <div class="ct">
+          <h3>Projet Agriculture Spatiale</h3>
+            <p>Etude de la culture en conditions extremes.</p>
+            <p class="ctn">Croissance vegetale en microgravite
+               et sous rayonnement cosmique pour developper
+                des techniques agricoles adaptees aux 
+                milieux hostiles.</p>
+            </div>
+                <div class="ct">
+                <h3>Programme Climate Watch</h3>
+                <p>Surveillance des changements climatiques.</p>
+                <p class="ctn">Mesure des concentrations de CO2, 
+                  temperature des oceans, fonte des glaciers. 
+                  Donnees partagees avec l'OMM et le GIEC.</p>
+              </div>
+              <div class="ct">
+              <h3>Recherche Signaux Espace Profond</h3>
+              <p>Analyse des signaux de l'univers.</p>
+              <p class="ctn">Antenne parabolique de 12 
+                metres en orbite pour capter les ondes radio,
+                 infrarouges et gravitationnelles de l'espace
+                  profond.</p>
+              </div>
+              <div class="ct">
+                <h3>Initiative Formation Astronautes</h3>
+                  <p>Formation des futurs astronautes marocains.</p>
+                  <p class="ctn">Selection et formation 
+                    via simulation de vol, entrainement
+                     en apesanteur et etudes en sciences
+                    spatiales.</p>
+                  </div>
+                  <div class="ct">
+                  <h3>Simulation Mars</h3>
+                  <p>Preparation des missions vers Mars.</p>
+                  <p class="ctn">Le desert marocain simule la surface 
+                  de Mars pour tester les systemes de survie 
+                      dans des environnements ultra-realistes.</p>
+                  </div>
+                  </div>
+                  </div>
+                <div class="st">
+                <h2>Satellites</h2>
+                <div class="grl">
+                <div class="ct">
+                <h3>AtlasSat1</h3>
+                <p>Observation de la Terre en haute resolution.</p>
+                <p class="ctn">Satellite optique a 480 km d'altitude,
+                  telescope miroir de 0,5 m offrant une resolution
+                 au sol de 50 cm.</p>
+                </div>
+                  <div class="ct">
+                  <h3>AtlasSat2</h3>
+                  <p>Analyse meteorologique et climatique.</p>
+                  <p class="ctn">Orbite geostationnaire a 36 000 km,
+                   surveille en continu les tempetes de sable 
+                    et vagues de chaleur sur le Maghreb.</p>
+                </div>
+                <div class="ct">
+              <h3>AtlasSat3</h3>
+              <p>Telecommunications et internet.</p>
+              <p class="ctn">Bande Ka, debit de 100 Gbps. 
+                Dessert plus de 2 millions d'abonnes dans 
+              les zones rurales.</p>
+              </div>
+              <div class="ct">
+              <h3>AtlasSat4</h3>
+              <p>Surveillance maritime.</p>
+                <p class="ctn">Surveille la Zone Economique 
+               Exclusive de 1,2 million de km2. Integre 
+                un radar SAR et des capteurs de pollution marine.</p>
+            </div>
+            <div class="ct">
+              <h3>AtlasSat5</h3>
+              <p>Gestion des ressources naturelles.</p>
+              <p class="ctn">Capteurs hyperspectraux distinguant plus
+               de 200 bandes. Cartographie les ressources minieres,
+                hydrauliques et forestieres.</p>
+              </div>
+              <div class="ct">
+                <h3>AtlasSat6</h3>
+              <p>Traitement IA des donnees spatiales.</p>
+              <p class="ctn">Processeur neuronal de 16 TOPS 
+               embarque. Execute des modeles de deep learning
+                directement en orbite.</p>
+              </div>
+              <div class="ct">
+              <h3>AtlasSat7</h3>
+              <p>Detection des catastrophes naturelles.</p>
+              <p class="ctn">Orbite heliosynchrone. Detecte
+               les precurseurs sismiques, variations 
+               thermiques et crues soudaines.</p>
+              </div>
+            <div class="ct">
+            <h3>AtlasSat8</h3>
+              <p>Analyse du potentiel solaire.</p>
+              <p class="ctn">Cartes d'irradiance solaire a
+               30 metres de resolution. Alimente les 
+              simulateurs des parcs Noor.</p>
+            </div>
+            <div class="ct">
+            <h3>AtlasSat9</h3>
+             <p>Recherche scientifique spatiale.</p>
+            <p class="ctn">Spectometre a rayons X, 
+              detecteur de particules cosmiques et 
+              interferometre optique en orbite haute.</p>
+          </div>
+          <div class="ct">
+          <h3>AtlasSat10</h3>
+            <p>Observation urbaine.</p>
+            <p class="ctn">Surveille l'expansion des villes,
+             densite du trafic, ilots de chaleur et 
+             qualite de l'air en temps reel.</p>
+          </div>
+          <div class="ct">
+            <h3>AtlasSat11</h3>
+            <p>Securite et communications strategiques.</p>
+            <p class="ctn">Liaisons chiffrees de bout en 
+            bout pour les forces armees et les 
+              infrastructures critiques de l'Etat.</p>
+          </div>
+          <div class="ct">
+          <h3>AtlasSat12</h3>
+          <p>Exploration de l'espace profond.</p>
+          <p class="ctn">Flagship de la flotte marocaine.
+               Moteur ionique a xenon pour quitter l'orbite
+               terrestre et explorer le systeme solaire.</p>
+        </div>
+        </div>
+        </div>
+
+
+<script>
+    const dot=document.getElementById("souris1");
+    const outline=document.getElementById("souris2");
+    let mouseX=0, mouseY=0;
+    let dotX=0, dotY=0;
+    let outlineX=0, outlineY=0;
+    window.addEventListener("mousemove",(e) =>{
+        mouseX=e.clientX;
+        mouseY=e.clientY;
+    });
+    function animate(){
+        dotX +=(mouseX-dotX)*0.2;
+        dotY +=(mouseY-dotY)*0.2;
+        outlineX +=(mouseX-outlineX)*0.15;
+        outlineY +=(mouseY-outlineY)*0.15;
+        dot.style.left=dotX+"px";
+        dot.style.top=dotY+"px";
+        outline.style.left=(outlineX-15)+"px";
+        outline.style.top=(outlineY-15)+"px";
+        requestAnimationFrame(animate);
+    } 
+          animate();
+    const interactiveElements=document.querySelectorAll('a, .ct');
+    interactiveElements.forEach(el =>{
+        el.addEventListener('mouseenter',() =>outline.classList.add('hover-cursor'));
+        el.addEventListener('mouseleave',() =>outline.classList.remove('hover-cursor'));
+    });
+    const onglet= document.getElementById('onglet');
+    const mn=document.getElementById('mn');
+    onglet.querySelectorAll('a').forEach(a =>{
+        mn.appendChild(a.cloneNode(true));
+    });
+    const hamburger= document.getElementById('xx');
+    hamburger.addEventListener('click',()=>{
+        hamburger.classList.toggle('open');
+        mn.classList.toggle('open');
+    });
+    mn.querySelectorAll('a').forEach(a =>{
+        a.addEventListener('click',()=>{
+            hamburger.classList.remove('open');
+            mn.classList.remove('open');
+        });
+    });
+</script>  
+</body>
